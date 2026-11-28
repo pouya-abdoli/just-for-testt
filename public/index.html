@@ -263,6 +263,10 @@
 
   <header class="navbar">
     <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="SR WEB Logo" class="brand-img" onerror="this.style.display='none';" />
+        <span class="brand-title">SR <span>WEB</span></span>
+      </a>
       <nav class="nav-links" id="navLinks">
         <a href="#services">محصولات و تعرفه‌ها</a>
         <a href="#portfolio">طرح‌ها و نمونه‌کارها</a>
@@ -462,7 +466,7 @@
             <div class="form-group"><label>عنوان طرح</label><input type="text" id="desTitle" required /></div>
             <div class="form-group"><label>دسته</label><select id="desCategory"><option value="web">طراحی سایت</option><option value="logo">طراحی لوگو</option></select></div>
             <div class="form-group full-col">
-              <label>انتخاب عکس از کامپیوتر (PNG, JPG, WEBP — حداکثر ۴ مگابایت)</label>
+              <label>انتخاب عکس از کامپیوتر (PNG, JPG, WEBP — حداکثر ۵ مگابایت)</label>
               <input type="file" id="desFile" accept="image/png,image/jpeg,image/webp" />
               <div id="uploadStatus" style="font-size:0.85rem; margin-top:6px; min-height:20px; color:var(--muted);"></div>
               <img id="uploadPreview" alt="" style="display:none; max-width:180px; max-height:130px; margin-top:8px; border-radius:10px; border:1px solid var(--border);" />
@@ -680,7 +684,7 @@
       const preview = document.getElementById("uploadPreview");
       if (!file) return;
       if (!authCreds) { status.textContent = "اول وارد پنل مدیریت شوید."; return; }
-      if (file.size > 4 * 1024 * 1024) { status.textContent = "حجم عکس بیشتر از ۴ مگابایت است."; return; }
+      if (file.size > 5 * 1024 * 1024) { status.textContent = "حجم عکس بیشتر از ۵ مگابایت است."; return; }
 
       status.style.color = "var(--muted)";
       status.textContent = "در حال آپلود...";
@@ -750,10 +754,6 @@
       }
     }
 
-    function esc(v) {
-      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
     function renderAdminLists() {
       document.getElementById("ordersCount").textContent = state.orders.length;
 
@@ -775,8 +775,8 @@
         ? state.orders.map(o => `
           <div class="admin-item-row">
             <div class="admin-item-info">
-              <strong>${esc(o.name)} (${esc(o.phone)})</strong>
-              <span>${esc(o.service)} — ${esc(o.createdAt)} ${o.notes ? "| " + esc(o.notes) : ""}</span>
+              <strong>${o.name} (${o.phone})</strong>
+              <span>${o.service} — ${o.createdAt} ${o.notes ? "| " + o.notes : ""}</span>
             </div>
           </div>
         `).join("")
