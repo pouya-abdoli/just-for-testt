@@ -40,8 +40,32 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 # ---------------- Storage ----------------
 # On Vercel: Upstash Redis (data) + Vercel Blob (images).
 # Locally (no env vars): site_data.json + uploads/ folder.
-KV_URL = os.environ.get("KV_REST_API_URL") or os.environ.get("UPSTASH_REDIS_REST_URL")
-KV_TOKEN = os.environ.get("KV_REST_API_TOKEN") or os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+def _find_env(*suffixes):
+    """Find an env var by exact name or by suffix (Vercel lets you add a custom prefix)."""
+    for name in suffixes:
+        if os.environ.get(name):
+            return os.environ[name]
+    for key, value in os.environ.items():
+        if value and any(key.endswith(sfx) for sfx in suffixes):
+            return value
+    return None
+
+
+KV_URL = _find_env("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL", "REST_API_URL")
+KV_TOKEN = _find_env("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN", "REST_API_TOKEN")
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+REDIS_URL = _find_env("REDIS_URL")  # standard redis:// connection string
+_redis_client = None
+
+
+def _client():
+    """Lazy redis-py client (reused between requests)."""
+    global _redis_client
+    if _redis_client is None:
+        import redis
+
+        _redis_client = redis.from_url(REDIS_URL, decode_responses=True, socket_timeout=8, socket_connect_timeout=8)
+    return _redis_client
 BLOB_TOKEN = os.environ.get("BLOB_READ_WRITE_TOKEN")
 DATA_KEY = "sr-web:data"
 
@@ -123,6 +147,15 @@ def _redis(command):
 
 
 def load_data():
+    if ON_VERCEL and not (REDIS_URL or (KV_URL and KV_TOKEN)):
+        raise RuntimeError("Database not connected: no REDIS_URL env var found.")
+    if REDIS_URL:
+        raw = _client().get(DATA_KEY)
+        if raw:
+            return json.loads(raw)
+        data = _fresh_default()
+        save_data(data)
+        return data
     if KV_URL and KV_TOKEN:
         raw = _redis(["GET", DATA_KEY])
         if raw:
@@ -140,6 +173,9 @@ def load_data():
 
 
 def save_data(data):
+    if REDIS_URL:
+        _client().set(DATA_KEY, json.dumps(data, ensure_ascii=False))
+        return
     if KV_URL and KV_TOKEN:
         _redis(["SET", DATA_KEY, json.dumps(data, ensure_ascii=False)])
         return
@@ -321,6 +357,16 @@ def upload_image():
     os.makedirs(LOCAL_UPLOAD_DIR, exist_ok=True)
     file.save(os.path.join(LOCAL_UPLOAD_DIR, filename))
     return jsonify({"ok": True, "url": f"/uploads/{filename}"})
+
+
+@app.errorhandler(500)
+def server_error(e):
+    return jsonify({"ok": False, "error": "Server error. Check the Vercel logs."}), 500
+
+
+@app.errorhandler(RuntimeError)
+def runtime_error(e):
+    return jsonify({"ok": False, "error": str(e)}), 500
 
 
 @app.errorhandler(413)
