@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR WEB | طراحی سایت و طراحی لوگو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #06080d;
+      --bg-alt: #0b0f17;
+      --bg-card: #101622;
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --cyan: #38bdf8;
+      --cyan-deep: #0284c7;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    .ambient-glow {
+      position: fixed; width: 440px; height: 440px; border-radius: 50%;
+      filter: blur(130px); pointer-events: none; z-index: -1; opacity: 0.22;
+    }
+    .glow-top { top: -120px; right: -100px; background: #1da1f2; }
+    .glow-bottom { bottom: -140px; left: -100px; background: #0369a1; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 8, 13, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 74px; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; }
+    .brand-title { font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; }
+    .brand-title span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text); font-size: 1.2rem; padding: 6px 12px; border-radius: 10px; cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-family: inherit;
+      font-size: 0.95rem; font-weight: 700; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
+    .btn-block { width: 100%; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-deep));
+      color: #04101a; box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(56, 189, 248, 0.34); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.03); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.24); }
+
+    /* Hero */
+    .hero { padding: 72px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; align-items: center; gap: 40px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border-strong);
+      color: var(--cyan); font-size: 0.84rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero-content h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 900; line-height: 1.35; margin-bottom: 16px; }
+    .hero-content p { color: var(--muted); font-size: 1.02rem; margin-bottom: 28px; max-width: 600px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat-box strong { display: block; color: var(--cyan); font-size: 1.05rem; font-weight: 800; }
+    .stat-box span { font-size: 0.83rem; color: var(--muted); }
+    .hero-card {
+      background: linear-gradient(160deg, #111827, #090d16); border: 1px solid var(--border-strong);
+      border-radius: 24px; padding: 28px; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .logo-frame {
+      min-height: 240px; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12), transparent 70%);
+      border-radius: 18px; margin-bottom: 18px; padding: 16px;
+    }
+    .hero-logo-img { max-width: 210px; max-height: 210px; object-fit: contain; }
+    .hero-svg-fallback { flex-direction: column; align-items: center; gap: 10px; }
+    .fallback-brand-label { font-weight: 900; letter-spacing: 3px; color: var(--cyan); }
+    .hero-card-caption span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .hero-card-caption strong { font-size: 1.05rem; letter-spacing: 1.5px; color: var(--text); }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+    .eyebrow { display: inline-block; color: var(--cyan); font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .service-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+    .service-card.featured { border-color: var(--cyan); background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--bg-card)); }
+    .service-badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12); padding: 4px 10px; border-radius: 8px; margin-bottom: 12px;
+    }
+    .service-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .service-price { font-size: 1.45rem; font-weight: 900; color: var(--cyan); margin: 12px 0 18px; }
+    .service-features { list-style: none; margin-bottom: 24px; }
+    .service-features li {
+      color: var(--muted); font-size: 0.92rem; padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .service-features li::before { content: "✓ "; color: var(--cyan); font-weight: 700; }
+
+    /* Portfolio */
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .filter-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: var(--cyan); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .design-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .design-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .design-thumb { width: 100%; height: 205px; object-fit: cover; background: #070a10; display: block; }
+    .design-body { padding: 18px 20px; }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12); padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;
+    }
+    .design-body h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .design-body p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .step-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 22px; }
+    .step-num { display: inline-block; font-size: 1.4rem; font-weight: 900; color: var(--cyan); margin-bottom: 10px; }
+    .step-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .step-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Order & Contact */
+    .order-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .info-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: #080b12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; color: var(--text); font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--cyan); }
+
+    /* Footer */
+    .footer { padding: 26px 0; border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.9rem; color: var(--muted); }
+    .back-top { color: var(--cyan); text-decoration: none; font-weight: 600; }
+
+    /* Lightbox & Admin Modal */
+    .lightbox, .admin-modal {
+      position: fixed; inset: 0; background: rgba(3, 5, 9, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120;
+    }
+    .lightbox.open, .admin-modal.open { display: flex; }
+    .lightbox-card {
+      position: relative; width: min(680px, 100%); background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden;
+    }
+    .lightbox-close {
+      background: rgba(6, 8, 13, 0.85); color: var(--text); border: 1px solid var(--border);
+      width: 36px; height: 36px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+    }
+    .lightbox-card > .lightbox-close { position: absolute; top: 12px; left: 12px; }
+    .lightbox-card img { width: 100%; max-height: 380px; object-fit: contain; background: #06080d; display: block; }
+    .lightbox-body { padding: 20px 24px; }
+    .admin-box {
+      width: min(760px, 100%); max-height: 90vh; overflow-y: auto; background: var(--bg-card);
+      border: 1px solid var(--border-strong); border-radius: 20px; padding: 24px;
+    }
+    .admin-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .admin-head h3 { font-size: 1.15rem; color: var(--cyan); }
+    .admin-login-form { max-width: 400px; margin: 10px auto; }
+    .admin-hint { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .admin-error { color: #f87171; font-size: 0.86rem; min-height: 22px; margin-bottom: 8px; }
+    .admin-topbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: rgba(56, 189, 248, 0.06); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 18px;
+    }
+    .admin-welcome { font-weight: 700; font-size: 0.92rem; color: var(--cyan); }
+    .admin-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-tab {
+      flex: 1; background: #080b12; border: 1px solid var(--border); color: var(--muted);
+      padding: 10px; border-radius: 10px; font-family: inherit; font-weight: 700; cursor: pointer;
+    }
+    .admin-tab.active { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: var(--cyan); }
+    .admin-tab-panel { display: none; }
+    .admin-tab-panel.active { display: block; }
+    .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .admin-form-grid .full-col { grid-column: 1 / -1; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 26px; }
+    .checkbox-row input { width: auto; }
+    .admin-list-title { font-size: 0.98rem; margin-bottom: 10px; }
+    .admin-items-list { display: flex; flex-direction: column; gap: 10px; }
+    .admin-item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #080b12; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px;
+    }
+    .admin-item-info strong { display: block; font-size: 0.94rem; }
+    .admin-item-info span { font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .order-grid, .admin-form-grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none; position: absolute; top: 74px; right: 0; left: 0; background: #090d16;
+        border-bottom: 1px solid var(--border); flex-direction: column; padding: 18px; gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-bottom"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="SR WEB Logo" class="brand-img" onerror="this.style.display='none';" />
+        <span class="brand-title">SR <span>WEB</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">محصولات و تعرفه‌ها</a>
+        <a href="#portfolio">طرح‌ها و نمونه‌کارها</a>
+        <a href="#process">روند کار</a>
+        <a href="#order">ثبت سفارش و تماس</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="openAdminBtn" class="btn btn-ghost btn-sm">پنل مدیریت</button>
+        <a href="#order" class="btn btn-primary btn-sm">ثبت سفارش</a>
+        <button type="button" class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="pill">استودیو طراحی وب و هویت بصری</span>
+        <h1>طراحی سایت اختصاصی و طراحی لوگوی ماندگار برای کسب‌وکار شما</h1>
+        <p>در <strong>SR WEB</strong> تمرکز ما روی خلق رابط کاربری تمیز، واکنش‌گرا و مدرن همراه با لوگوهای هویت‌محور است.</p>
+        <div class="hero-cta">
+          <a href="#services" class="btn btn-primary">مشاهده محصولات و تعرفه‌ها</a>
+          <a href="#order" class="btn btn-ghost">ثبت سفارش آنلاین</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>۱۰۰٪</strong><span>طراحی واکنش‌گرا</span></div>
+          <div class="stat-box"><strong>تحویل سریع</strong><span>طبق زمان‌بندی توافقی</span></div>
+          <div class="stat-box"><strong id="heroPhoneStat">09924080086</strong><span>هماهنگی مستقیم</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="logo-frame">
+          <img src="logo.png" alt="لوگوی SR WEB" class="hero-logo-img" onerror="this.style.display='none'; document.getElementById('heroSvgFallback').style.display='flex';" />
+          <div id="heroSvgFallback" class="hero-svg-fallback" style="display:none;">
+            <svg viewBox="0 0 180 180" width="150" height="150" fill="none">
+              <path d="M108 34H68C51 34 40 44 40 58C40 72.5 51 79.5 75 84.5L101 90C125 95 138 105 138 123C138 141.5 123 151 98 151H42" stroke="#38bdf8" stroke-width="15" stroke-linecap="round"/>
+              <path d="M96 62H122C135 62 142 69 142 79C142 88.5 135 94.5 124 96L144 130" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+            <span class="fallback-brand-label">SR WEB</span>
+          </div>
+        </div>
+        <div class="hero-card-caption"><span>هویت بصری اختصاصی</span><strong>SR WEB STUDIO</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">محصولات و خدمات</span>
+        <h2>پکیج‌های طراحی سایت و لوگو</h2>
+        <p>پکیج مورد نظر خود را انتخاب کنید یا مستقیم ثبت سفارش انجام دهید.</p>
+      </div>
+      <div id="servicesGrid" class="services-grid"></div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">گالری طرح‌ها</span>
+        <h2>طرح‌ها و نمونه‌کارهای طراحی سایت و لوگو</h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-btn active" data-filter="all">همه طرح‌ها</button>
+        <button type="button" class="filter-btn" data-filter="web">طراحی سایت</button>
+        <button type="button" class="filter-btn" data-filter="logo">طراحی لوگو</button>
+      </div>
+      <div id="portfolioGrid" class="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">مسیر همکاری</span>
+        <h2>چطور همکاری ما انجام می‌شود؟</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><span class="step-num">۰۱</span><h3>ثبت سفارش یا پیام</h3><p>پکیج دلخواه را انتخاب کرده و اطلاعات تماس را ثبت کنید.</p></div>
+        <div class="step-card"><span class="step-num">۰۲</span><h3>طراحی اولیه و اتود</h3><p>چیدمان صفحه یا اتودهای لوگو متناسب با هویت برند شما آماده می‌شود.</p></div>
+        <div class="step-card"><span class="step-num">۰۳</span><h3>بازبینی و تحویل نهایی</h3><p>اصلاحات لازم انجام شده و نسخه نهایی تحویل داده می‌شود.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">سفارش و ارتباط</span>
+        <h2>ثبت سفارش آنلاین و هماهنگی</h2>
+      </div>
+      <div class="order-grid">
+        <form id="orderForm" class="info-box">
+          <div class="form-group">
+            <label for="orderName">نام و نام خانوادگی</label>
+            <input type="text" id="orderName" required placeholder="نام شما..." />
+          </div>
+          <div class="form-group">
+            <label for="orderPhone">شماره تماس</label>
+            <input type="text" id="orderPhone" required placeholder="09..." />
+          </div>
+          <div class="form-group">
+            <label for="orderService">انتخاب محصول / پکیج</label>
+            <select id="orderService" required></select>
+          </div>
+          <div class="form-group">
+            <label for="orderNotes">توضیحات پروژه (اختیاری)</label>
+            <textarea id="orderNotes" rows="3" placeholder="توضیح کوتاه درباره سفارش..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">ثبت نهایی سفارش</button>
+          <div id="orderFeedback" style="margin-top:12px; font-size:0.9rem; min-height:22px;"></div>
+        </form>
+
+        <div class="info-box" style="text-align: center;">
+          <span style="color: var(--muted); font-size: 0.95rem;">برای هماهنگی به شماره تلفن زیر پیام دهید</span>
+          <a id="contactPhoneLink" href="tel:09924080086" style="display: block; margin: 16px 0 22px; font-size: 1.9rem; font-weight: 900; color: var(--cyan); text-decoration: none; direction: ltr;">09924080086</a>
+          <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <a id="smsPhoneLink" href="sms:09924080086" class="btn btn-primary btn-sm">ارسال پیامک</a>
+            <button type="button" id="copyPhoneBtn" class="btn btn-ghost btn-sm">کپی شماره</button>
+          </div>
+          <div id="copyFeedback" style="margin-top: 12px; font-size: 0.88rem; color: var(--success); min-height: 22px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>SR WEB</strong> — طراحی سایت و طراحی لوگو</p>
+      <a href="#top" class="back-top">بازگشت به بالا ↑</a>
+    </div>
+  </footer>
+
+  <!-- لایت‌باکس -->
+  <div id="lightboxModal" class="lightbox">
+    <div class="lightbox-card">
+      <button type="button" id="closeLightbox" class="lightbox-close">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-body">
+        <span id="lightboxCat" class="tag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پنل مدیریت متصل به app.py -->
+  <div id="adminModal" class="admin-modal">
+    <div class="admin-box">
+      <div class="admin-head">
+        <h3>پنل مدیریت اختصاصی SR WEB</h3>
+        <button type="button" id="closeAdminBtn" class="lightbox-close">×</button>
+      </div>
+
+      <form id="adminLoginForm" class="admin-login-form" autocomplete="off">
+        <p class="admin-hint">نام کاربری و رمز عبور را وارد کنید.</p>
+        <div class="form-group">
+          <label for="adminUserInput">نام کاربری</label>
+          <input type="text" id="adminUserInput" name="sr_admin_user" autocomplete="off" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassInput">رمز عبور</label>
+          <input type="password" id="adminPassInput" name="sr_admin_pass" autocomplete="new-password" required />
+        </div>
+        <div id="adminLoginError" class="admin-error"></div>
+        <button type="submit" class="btn btn-primary btn-block">ورود به پنل</button>
+      </form>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="admin-topbar">
+          <span class="admin-welcome">متصل به سرور پایتون (PyCharm)</span>
+          <button type="button" id="adminLogoutBtn" class="btn btn-danger btn-sm">خروج</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="tabServices">افزودن محصول / پکیج</button>
+          <button type="button" class="admin-tab" data-tab="tabDesigns">افزودن طرح</button>
+          <button type="button" class="admin-tab" data-tab="tabOrders">سفارش‌ها (<span id="ordersCount">0</span>)</button>
+        </div>
+
+        <div id="tabServices" class="admin-tab-panel active">
+          <form id="addServiceForm" class="admin-form-grid">
+            <div class="form-group"><label>عنوان محصول</label><input type="text" id="srvTitle" required /></div>
+            <div class="form-group"><label>قیمت</label><input type="text" id="srvPrice" required /></div>
+            <div class="form-group"><label>برچسب</label><input type="text" id="srvBadge" value="جدید" /></div>
+            <div class="form-group checkbox-row"><input type="checkbox" id="srvFeatured" /><label for="srvFeatured">پیشنهاد ویژه</label></div>
+            <div class="form-group full-col"><label>ویژگی‌ها (با خط جدید یا ویرگول جدا کنید)</label><textarea id="srvFeatures" rows="3" required></textarea></div>
+            <div class="full-col"><button type="submit" class="btn btn-primary btn-block">ذخیره محصول در سایت</button></div>
+          </form>
+          <h4 class="admin-list-title">محصولات فعلی</h4>
+          <div id="adminServicesList" class="admin-items-list"></div>
+        </div>
+
+        <div id="tabDesigns" class="admin-tab-panel">
+          <form id="addDesignForm" class="admin-form-grid">
+            <div class="form-group"><label>عنوان طرح</label><input type="text" id="desTitle" required /></div>
+            <div class="form-group"><label>دسته</label><select id="desCategory"><option value="web">طراحی سایت</option><option value="logo">طراحی لوگو</option></select></div>
+            <div class="form-group full-col">
+              <label>انتخاب عکس از کامپیوتر (PNG, JPG, WEBP — حداکثر ۴ مگابایت)</label>
+              <input type="file" id="desFile" accept="image/png,image/jpeg,image/webp" />
+              <div id="uploadStatus" style="font-size:0.85rem; margin-top:6px; min-height:20px; color:var(--muted);"></div>
+              <img id="uploadPreview" alt="" style="display:none; max-width:180px; max-height:130px; margin-top:8px; border-radius:10px; border:1px solid var(--border);" />
+            </div>
+            <div class="form-group full-col"><label>آدرس تصویر (بعد از انتخاب عکس خودکار پر می‌شود؛ یا لینک مستقیم بگذارید)</label><input type="text" id="desImage" required /></div>
+            <div class="form-group full-col"><label>توضیح کوتاه</label><textarea id="desDesc" rows="2" required></textarea></div>
+            <div class="full-col"><button type="submit" class="btn btn-primary btn-block">ذخیره طرح در سایت</button></div>
+          </form>
+          <h4 class="admin-list-title">طرح‌های فعلی</h4>
+          <div id="adminDesignsList" class="admin-items-list"></div>
+        </div>
+
+        <div id="tabOrders" class="admin-tab-panel">
+          <h4 class="admin-list-title">لیست سفارش‌های ثبت‌شده</h4>
+          <div id="adminOrdersList" class="admin-items-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let state = { phoneNumber: "09924080086", services: [], designs: [], orders: [] };
+    let authCreds = null;
+    let activeFilter = "all";
+
+    async function loadPublicData() {
+      const res = await fetch("/api/data");
+      const data = await res.json();
+      state.phoneNumber = data.phoneNumber || "09924080086";
+      state.services = data.services || [];
+      state.designs = data.designs || [];
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById("heroPhoneStat").textContent = state.phoneNumber;
+      const phoneLink = document.getElementById("contactPhoneLink");
+      phoneLink.textContent = state.phoneNumber;
+      phoneLink.href = `tel:${state.phoneNumber}`;
+      document.getElementById("smsPhoneLink").href = `sms:${state.phoneNumber}`;
+
+      // رندر محصولات
+      document.getElementById("servicesGrid").innerHTML = state.services.map(srv => `
+        <article class="service-card ${srv.featured ? "featured" : ""}">
+          <div>
+            <span class="service-badge">${srv.badge || "پکیج"}</span>
+            <h3>${srv.title}</h3>
+            <div class="service-price">${srv.price}</div>
+            <ul class="service-features">${(srv.features || []).map(f => `<li>${f}</li>`).join("")}</ul>
+          </div>
+          <a href="#order" class="btn btn-primary btn-block" onclick="selectService('${srv.title.replace(/'/g, "\\'")}')">سفارش این محصول</a>
+        </article>
+      `).join("");
+
+      // پر کردن کشویی فرم سفارش
+      document.getElementById("orderService").innerHTML = state.services.map(s =>
+        `<option value="${s.title} (${s.price})">${s.title} — ${s.price}</option>`
+      ).join("");
+
+      // رندر طرح‌ها
+      const filtered = activeFilter === "all" ? state.designs : state.designs.filter(d => d.category === activeFilter);
+      document.getElementById("portfolioGrid").innerHTML = filtered.map(item => `
+        <article class="design-card" onclick="openLightbox('${item.id}')">
+          <img src="${item.image}" alt="${item.title}" class="design-thumb" onerror="this.src='logo.png';" />
+          <div class="design-body">
+            <span class="tag">${item.categoryLabel}</span>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function selectService(title) {
+      const sel = document.getElementById("orderService");
+      for (const opt of sel.options) {
+        if (opt.value.startsWith(title)) { sel.value = opt.value; break; }
+      }
+    }
+
+    // فیلتر طرح‌ها
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    // لایت‌باکس
+    function openLightbox(id) {
+      const item = state.designs.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById("lightboxImg").src = item.image;
+      document.getElementById("lightboxCat").textContent = item.categoryLabel;
+      document.getElementById("lightboxTitle").textContent = item.title;
+      document.getElementById("lightboxDesc").textContent = item.description;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    document.getElementById("closeLightbox").onclick = () => document.getElementById("lightboxModal").classList.remove("open");
+
+    // کپی شماره
+    document.getElementById("copyPhoneBtn").onclick = async () => {
+      await navigator.clipboard.writeText(state.phoneNumber);
+      document.getElementById("copyFeedback").textContent = `شماره ${state.phoneNumber} کپی شد.`;
+    };
+
+    // ثبت سفارش در app.py
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("orderFeedback");
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("orderName").value,
+          phone: document.getElementById("orderPhone").value,
+          service: document.getElementById("orderService").value,
+          notes: document.getElementById("orderNotes").value
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        fb.style.color = "var(--success)";
+        fb.textContent = "سفارش شما ثبت شد! برای هماهنگی سریع‌تر به شماره 09924080086 پیام دهید.";
+        e.target.reset();
+      } else {
+        fb.style.color = "var(--danger)";
+        fb.textContent = data.error || "خطا در ثبت سفارش";
+      }
+    });
+
+    // ورود به پنل مدیریت از طریق app.py
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdminBtn").onclick = () => {
+      document.getElementById("adminLoginError").textContent = "";
+      adminModal.classList.add("open");
+    };
+    document.getElementById("closeAdminBtn").onclick = () => adminModal.classList.remove("open");
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("adminUserInput").value.trim();
+      const password = document.getElementById("adminPassInput").value;
+      const errEl = document.getElementById("adminLoginError");
+
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        errEl.textContent = data.error || "نام کاربری یا رمز عبور اشتباه است.";
+        return;
+      }
+
+      authCreds = { username, password };
+      state.services = data.services;
+      state.designs = data.designs;
+      state.orders = data.orders;
+      document.getElementById("adminLoginForm").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+      renderAdminLists();
+    });
+
+    document.getElementById("adminLogoutBtn").onclick = () => {
+      authCreds = null;
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("adminLoginForm").style.display = "block";
+      document.getElementById("adminLoginForm").reset();
+    };
+
+    document.querySelectorAll(".admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    // افزودن محصول به app.py
+    document.getElementById("addServiceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!authCreds) return;
+      const features = document.getElementById("srvFeatures").value.split(/\n|,/).map(x => x.trim()).filter(Boolean);
+      const res = await fetch("/api/services", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...authCreds,
+          title: document.getElementById("srvTitle").value,
+          price: document.getElementById("srvPrice").value,
+          badge: document.getElementById("srvBadge").value,
+          featured: document.getElementById("srvFeatured").checked,
+          features
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.services = data.services;
+        renderAll();
+        renderAdminLists();
+        e.target.reset();
+      }
+    });
+
+    // آپلود عکس از کامپیوتر
+    document.getElementById("desFile").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      const status = document.getElementById("uploadStatus");
+      const preview = document.getElementById("uploadPreview");
+      if (!file) return;
+      if (!authCreds) { status.textContent = "اول وارد پنل مدیریت شوید."; return; }
+      if (file.size > 4 * 1024 * 1024) { status.textContent = "حجم عکس بیشتر از ۴ مگابایت است."; return; }
+
+      status.style.color = "var(--muted)";
+      status.textContent = "در حال آپلود...";
+
+      const fd = new FormData();
+      fd.append("image", file);
+      fd.append("username", authCreds.username);
+      fd.append("password", authCreds.password);
+
+      try {
+        const res = await fetch("/api/upload-image", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          status.style.color = "#f87171";
+          status.textContent = data.error || "آپلود انجام نشد.";
+          return;
+        }
+        document.getElementById("desImage").value = data.url;
+        preview.src = data.url;
+        preview.style.display = "block";
+        status.style.color = "#4ade80";
+        status.textContent = "آپلود شد. حالا روی «ذخیره طرح در سایت» بزنید.";
+      } catch (err) {
+        status.style.color = "#f87171";
+        status.textContent = "ارتباط با سرور برقرار نشد.";
+      }
+    });
+
+    // افزودن طرح به app.py
+    document.getElementById("addDesignForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!authCreds) return;
+      const res = await fetch("/api/designs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...authCreds,
+          title: document.getElementById("desTitle").value,
+          category: document.getElementById("desCategory").value,
+          image: document.getElementById("desImage").value,
+          description: document.getElementById("desDesc").value
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state.designs = data.designs;
+        renderAll();
+        renderAdminLists();
+        e.target.reset();
+        document.getElementById("uploadPreview").style.display = "none";
+        document.getElementById("uploadStatus").textContent = "";
+      }
+    });
+
+    async function deleteItem(type, id) {
+      if (!authCreds) return;
+      const res = await fetch(`/api/${type}/${id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(authCreds)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        state[type] = data[type];
+        renderAll();
+        renderAdminLists();
+      }
+    }
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderAdminLists() {
+      document.getElementById("ordersCount").textContent = state.orders.length;
+
+      document.getElementById("adminServicesList").innerHTML = state.services.map(s => `
+        <div class="admin-item-row">
+          <div class="admin-item-info"><strong>${s.title}</strong><span>${s.price}</span></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('services', '${s.id}')">حذف</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminDesignsList").innerHTML = state.designs.map(d => `
+        <div class="admin-item-row">
+          <div class="admin-item-info"><strong>${d.title}</strong><span>${d.categoryLabel}</span></div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('designs', '${d.id}')">حذف</button>
+        </div>
+      `).join("");
+
+      document.getElementById("adminOrdersList").innerHTML = state.orders.length
+        ? state.orders.map(o => `
+          <div class="admin-item-row">
+            <div class="admin-item-info">
+              <strong>${esc(o.name)} (${esc(o.phone)})</strong>
+              <span>${esc(o.service)} — ${esc(o.createdAt)} ${o.notes ? "| " + esc(o.notes) : ""}</span>
+            </div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--muted); font-size:0.9rem;">هنوز سفارشی ثبت نشده است.</p>`;
+    }
+
+    document.getElementById("menuToggle").onclick = () => document.getElementById("navLinks").classList.toggle("open");
+    loadPublicData();
+
+  </script>
+</body>
+</html>
